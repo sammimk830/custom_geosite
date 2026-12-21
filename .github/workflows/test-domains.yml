@@ -1,0 +1,15 @@
+name: Domain conversion tests
+on:
+  pull_request:
+  push:
+    branches: [fix/clash-domain-labels]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -v
