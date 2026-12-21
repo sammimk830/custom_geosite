@@ -66,11 +66,15 @@ class DomainTests(unittest.TestCase):
             out = work / "ruleset-source"
             for fmt in ("mrs", "srs", "surge"):
                 (out / fmt).mkdir(parents=True)
-            result = subprocess.run(
-                [sys.executable, "-c", script], cwd=work, check=True,
-                env=dict(os.environ, GITHUB_OUTPUT=str(work / "outputs")),
-                stdout=subprocess.PIPE, text=True,
-            )
+            def prepare():
+                (work / "config.json").write_text(json.dumps(config))
+                return subprocess.run(
+                    [sys.executable, "-c", script], cwd=work, check=True,
+                    env=dict(os.environ, GITHUB_OUTPUT=str(work / "outputs")),
+                    stdout=subprocess.PIPE, text=True,
+                )
+
+            result = prepare()
             self.assertCountEqual((out / "mrs/apple-cdn.txt").read_text().splitlines(), patterns)
             self.assertCountEqual((out / "mrs/apple.txt").read_text().splitlines(),
                                   patterns + ["+.example.org", "*.one.example", ".sub.example"])
@@ -78,5 +82,15 @@ class DomainTests(unittest.TestCase):
             self.assertCountEqual(srs["rules"][0]["domain_regex"],
                                   [r.split()[0][7:] for r in lines if r.startswith("regexp:")])
             self.assertIn("Warning: Surge skipped", result.stdout)
-            self.assertEqual((out / "surge/apple.list").read_text().strip(),
-                             "DOMAIN-SUFFIX,example.org")
+            surge = out / "surge/apple.list"
+            expected = ["DOMAIN-SUFFIX,example.org", "DOMAIN-WILDCARD,*.one.example",
+                        "DOMAIN-WILDCARD,*.sub.example"]
+            for p in patterns:
+                expected.extend(["DOMAIN-WILDCARD," + p[2:], "DOMAIN-WILDCARD,*." + p[2:]])
+            self.assertCountEqual(surge.read_text().splitlines(), expected)
+            config["surge_options"] = {"convert_domain_wildcards": True}
+            prepare()
+            self.assertCountEqual(surge.read_text().splitlines(), expected)
+            config["surge_options"]["convert_domain_wildcards"] = False
+            prepare()
+            self.assertEqual(surge.read_text().strip(), "DOMAIN-SUFFIX,example.org")

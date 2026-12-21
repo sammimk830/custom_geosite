@@ -5,7 +5,8 @@
       "# 1. urls: 可放普通網址字串，或帶屬性標籤的物件 {'url': '...', 'attr': '標籤名'}",
       "# 2. local_files: 本地 rules/ 資料夾下的檔案路徑 (例如 rules/my-rules.yaml)",
       "# 3. inline_rules: 直接寫在 JSON 內的規則 (例如 full:google.com 或 domain.com @myattr)",
-      "# 4. exclude_rules: 強制剔除的黑名單域名 (不論來自遠端或本地都會被剪掉)"
+      "# 4. exclude_rules: 強制剔除的黑名單域名 (不論來自遠端或本地都會被剪掉)",
+      "# 5. surge_options.convert_domain_wildcards: 預設 true，Surge 的 * 可跨越多層域名，設為 false 可停用近似轉換"
     ],
     "_template_example": {
       "sample_category_name": {
@@ -146,6 +147,9 @@
       "inline_rules": [],
       "exclude_rules": []
     }
+  },
+  "surge_options": {
+    "convert_domain_wildcards": true
   },
   "ruleset_outputs": {
     "srs": [

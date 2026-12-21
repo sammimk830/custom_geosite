@@ -248,6 +248,24 @@ jobs:
                   raise RuntimeError(f"No MRS-compatible rules for {output_name}")
               return output
 
+          surge_options = config.get("surge_options", {})
+          if not isinstance(surge_options, dict):
+              raise TypeError("surge_options must be an object")
+          convert_wildcards = surge_options.get("convert_domain_wildcards", True)
+          if not isinstance(convert_wildcards, bool):
+              raise TypeError("surge_options.convert_domain_wildcards must be a boolean")
+
+          def surge_wildcards(pattern):
+              # Surge * can cross dots. Convert only known native domain patterns,
+              # never arbitrary regular expressions or Surge character classes.
+              if not re.fullmatch(r"(?:\+\.|\.)?[a-zA-Z0-9_.*-]+", pattern):
+                  return []
+              if pattern.startswith("+."):
+                  return [pattern[2:], "*" + pattern[1:]]
+              if pattern.startswith("."):
+                  return ["*" + pattern]
+              return [pattern]
+
           def build_surge_text(rules, output_name):
               output = []
               unsupported = []
@@ -266,7 +284,11 @@ jobs:
                       if value:
                           output.append("DOMAIN-KEYWORD," + value)
                   elif rule.startswith("regexp:"):
-                      unsupported.append(rule)
+                      patterns = surge_wildcards(mrs_patterns[rule]) if convert_wildcards and rule in mrs_patterns else []
+                      if patterns:
+                          output.extend("DOMAIN-WILDCARD," + p for p in patterns)
+                      else:
+                          unsupported.append(rule)
                   else:
                       value = rule.strip()
                       if value:
