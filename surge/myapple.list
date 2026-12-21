@@ -85,6 +85,8 @@ DOMAIN-WILDCARD,icloud-content.com.*.*
 DOMAIN-WILDCARD,*.icloud-content.com.*.*
 DOMAIN-WILDCARD,icloud-content.com.*.*.*
 DOMAIN-WILDCARD,*.icloud-content.com.*.*.*
+DOMAIN-WILDCARD,icloud.com.*
+DOMAIN-WILDCARD,*.icloud.com.*
 DOMAIN-WILDCARD,icloud.com.*.*
 DOMAIN-WILDCARD,*.icloud.com.*.*
 DOMAIN-WILDCARD,icloud.com.*.*.*
