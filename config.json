@@ -62,7 +62,9 @@
         "https://raw.githubusercontent.com/Accademia/Additional_Rule_For_Clash/refs/heads/main/AppleNews/AppleNews_Domain.yaml"
       ],
       "local_files": [],
-      "inline_rules": [],
+      "inline_rules": [
+        "+.icloud.com.*"
+      ],
       "exclude_rules": []
     },
     "mycn": {
