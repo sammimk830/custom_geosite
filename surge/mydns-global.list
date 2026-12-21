@@ -30,7 +30,6 @@ DOMAIN-SUFFIX,dns.circl.lu
 DOMAIN-SUFFIX,dns.cloudflare.com
 DOMAIN-SUFFIX,dns.cmrg.net
 DOMAIN-SUFFIX,dns.containerpi.com
-DOMAIN-SUFFIX,dns.controld.com
 DOMAIN-SUFFIX,dns.decloudus.com
 DOMAIN-SUFFIX,dns.dns-over-https.com
 DOMAIN-SUFFIX,dns.dnsoverhttps.net
@@ -123,7 +122,6 @@ DOMAIN-SUFFIX,family.canadianshield.cira.ca
 DOMAIN-SUFFIX,family.cloudflare-dns.com
 DOMAIN-SUFFIX,fi.doh.dns.snopyta.org
 DOMAIN-SUFFIX,fische.io
-DOMAIN-SUFFIX,freedns.controld.com
 DOMAIN-SUFFIX,freedom.mydns.network
 DOMAIN-SUFFIX,go6lab.si
 DOMAIN-SUFFIX,he.net

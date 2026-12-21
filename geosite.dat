@@ -21683,7 +21683,7 @@ zzzppp.com
 zzzqqp.com
 zzzsxx.com	zzzyb.comzzzymjg.com	zzzyy.com
 zzzyyy.comzzzzaaaa.com	zzzzzz.me
-Ð+
+¢-
 MYAIai.azure.com
 
 globalai.google.dev
@@ -21983,37 +21983,37 @@ workos.com
 
 globalopenai
 
-global^colab\..*$
+global(^([^.]+\.)*colab\.[^.]+$
 
-gemini^colab\..*\..*$
+gemini/^([^.]+\.)*colab\.[^.]+\.[^.]+$
 
-gemini#^colab\..*\..*\..*$
+gemini6&^([^.]+\.)*colab\.[^.]+\.[^.]+\.[^.]+$
 
-gemini'^colab\..*\..*\..*\..*$
+gemini=-^([^.]+\.)*colab\.[^.]+\.[^.]+\.[^.]+\.[^.]+$
 
-gemini'^developerprofiles\..*$
+gemini4$^([^.]+\.)*developerprofiles\.[^.]+$
 
-gemini+^developerprofiles\..*\..*$
+gemini;+^([^.]+\.)*developerprofiles\.[^.]+\.[^.]+$
 
-gemini/^developerprofiles\..*\..*\..*$
+geminiB2^([^.]+\.)*developerprofiles\.[^.]+\.[^.]+\.[^.]+$
 
-gemini3#^developerprofiles\..*\..*\..*\..*$
+geminiI9^([^.]+\.)*developerprofiles\.[^.]+\.[^.]+\.[^.]+\.[^.]+$
 
-gemini(^generativelanguage\..*$
+gemini5%^([^.]+\.)*generativelanguage\.[^.]+$
 
-gemini,^generativelanguage\..*\..*$
+gemini<,^([^.]+\.)*generativelanguage\.[^.]+\.[^.]+$
 
-gemini0 ^generativelanguage\..*\..*\..*$
+geminiC3^([^.]+\.)*generativelanguage\.[^.]+\.[^.]+\.[^.]+$
 
-gemini4$^generativelanguage\..*\..*\..*\..*$
+geminiJ:^([^.]+\.)*generativelanguage\.[^.]+\.[^.]+\.[^.]+\.[^.]+$
 
 gemini
-Ú
+ÿ
 MYAPPLEaaplimg.com	appleapple-cloudkit.comapple-dns.netapple-livephotoskit.comapple-mapkit.comapple-relay.cloudflare.comapple-relay.fastly-edge.comapple.co	apple.com
 apple.newscdn-apple.comcp4.cloudflare.comdigicert.comedgesuite.netentrust.neticloud-content.com
 icloud.com
 itunes.commac.com
-me.commzstatic.comsectigo.com^aaplimg\.com\..*\..*$^aaplimg\.com\..*\..*\..*$!^apple-cloudkit\.com\..*\..*$%!^apple-cloudkit\.com\..*\..*\..*$^apple-dns\.net\..*\..*$ ^apple-dns\.net\..*\..*\..*$&"^apple-livephotoskit\.com\..*\..*$*&^apple-livephotoskit\.com\..*\..*\..*$^apple-mapkit\.com\..*\..*$#^apple-mapkit\.com\..*\..*\..*$^apple\..*\..*$^apple\..*\..*\..*$^apple\.co\..*\..*$^apple\.co\..*\..*\..*$^apple\.com\..*\..*$^apple\.com\..*\..*\..*$^cdn-apple\.com\..*\..*$ ^cdn-apple\.com\..*\..*\..*$^digicert\.com\..*\..*$^digicert\.com\..*\..*\..*$^edgesuite\.net\..*\..*$ ^edgesuite\.net\..*\..*\..*$^entrust\.net\..*\..*$^entrust\.net\..*\..*\..*$!^icloud-content\.com\..*\..*$%!^icloud-content\.com\..*\..*\..*$^icloud\.com\..*\..*$^icloud\.com\..*\..*\..*$^itunes\.com\..*\..*$^itunes\.com\..*\..*\..*$^mac\.com\..*\..*$^mac\.com\..*\..*\..*$^me\.com\..*\..*$^me\.com\..*\..*\..*$^mzstatic\.com\..*\..*$^mzstatic\.com\..*\..*\..*$^sectigo\.com\..*\..*$^sectigo\.com\..*\..*\..*$
+me.commzstatic.comsectigo.com*&^([^.]+\.)*aaplimg\.com\.[^.]+\.[^.]+$1-^([^.]+\.)*aaplimg\.com\.[^.]+\.[^.]+\.[^.]+$2.^([^.]+\.)*apple\-cloudkit\.com\.[^.]+\.[^.]+$95^([^.]+\.)*apple\-cloudkit\.com\.[^.]+\.[^.]+\.[^.]+$-)^([^.]+\.)*apple\-dns\.net\.[^.]+\.[^.]+$40^([^.]+\.)*apple\-dns\.net\.[^.]+\.[^.]+\.[^.]+$73^([^.]+\.)*apple\-livephotoskit\.com\.[^.]+\.[^.]+$>:^([^.]+\.)*apple\-livephotoskit\.com\.[^.]+\.[^.]+\.[^.]+$0,^([^.]+\.)*apple\-mapkit\.com\.[^.]+\.[^.]+$73^([^.]+\.)*apple\-mapkit\.com\.[^.]+\.[^.]+\.[^.]+$#^([^.]+\.)*apple\.[^.]+\.[^.]+$*&^([^.]+\.)*apple\.[^.]+\.[^.]+\.[^.]+$'#^([^.]+\.)*apple\.co\.[^.]+\.[^.]+$.*^([^.]+\.)*apple\.co\.[^.]+\.[^.]+\.[^.]+$($^([^.]+\.)*apple\.com\.[^.]+\.[^.]+$/+^([^.]+\.)*apple\.com\.[^.]+\.[^.]+\.[^.]+$-)^([^.]+\.)*cdn\-apple\.com\.[^.]+\.[^.]+$40^([^.]+\.)*cdn\-apple\.com\.[^.]+\.[^.]+\.[^.]+$+'^([^.]+\.)*digicert\.com\.[^.]+\.[^.]+$2.^([^.]+\.)*digicert\.com\.[^.]+\.[^.]+\.[^.]+$,(^([^.]+\.)*edgesuite\.net\.[^.]+\.[^.]+$3/^([^.]+\.)*edgesuite\.net\.[^.]+\.[^.]+\.[^.]+$*&^([^.]+\.)*entrust\.net\.[^.]+\.[^.]+$1-^([^.]+\.)*entrust\.net\.[^.]+\.[^.]+\.[^.]+$2.^([^.]+\.)*icloud\-content\.com\.[^.]+\.[^.]+$95^([^.]+\.)*icloud\-content\.com\.[^.]+\.[^.]+\.[^.]+$)%^([^.]+\.)*icloud\.com\.[^.]+\.[^.]+$0,^([^.]+\.)*icloud\.com\.[^.]+\.[^.]+\.[^.]+$)%^([^.]+\.)*itunes\.com\.[^.]+\.[^.]+$0,^([^.]+\.)*itunes\.com\.[^.]+\.[^.]+\.[^.]+$&"^([^.]+\.)*mac\.com\.[^.]+\.[^.]+$-)^([^.]+\.)*mac\.com\.[^.]+\.[^.]+\.[^.]+$%!^([^.]+\.)*me\.com\.[^.]+\.[^.]+$,(^([^.]+\.)*me\.com\.[^.]+\.[^.]+\.[^.]+$+'^([^.]+\.)*mzstatic\.com\.[^.]+\.[^.]+$2.^([^.]+\.)*mzstatic\.com\.[^.]+\.[^.]+\.[^.]+$*&^([^.]+\.)*sectigo\.com\.[^.]+\.[^.]+$1-^([^.]+\.)*sectigo\.com\.[^.]+\.[^.]+\.[^.]+$
 ”‚t
 MYCN
 0.zone
@@ -43701,7 +43701,7 @@ zzzyyy.comzzzzaaaa.com	zzzzzz.me
 .
 MYDIRECTgftgrouphk.com
 ledgerb.io
-ö+
+®+
 MYDNS8888.google
 
 global%adblock.mydns.network
@@ -43765,8 +43765,6 @@ dns.360.cn
 
 globaldns.cn	
 china#dns.containerpi.com
-
-global dns.controld.com
 
 global!dns.decloudus.com
 
@@ -43945,8 +43943,6 @@ dot.360.cn
 
 global	fische.io
 
-global$freedns.controld.com
-
 global%freedom.mydns.network
 
 global	go6lab.si
@@ -44087,7 +44083,7 @@ phicomm.meplex.direct
 router.ctcrouterlogin.comtendawifi.comtplinkwifi.net
 tplogin.cn
 ts.net	wifi.cmcczte.homeasusrouter.cominstant.arubanetworks.comlocal.adguard.orglocalhost.weixin.qq.com localhost.work.weixin.qq.comoasisauth.h3c.comrouter.asus.comsetmeup.arubanetworks.comwww.asusrouter.com
-þ'
+ø7
 MYMICROSOFT1drv.com1drv.ms	aadrm.com
 aka.msaspnetcdn.combing.com
 gfx.ms#informationprotection.azure.comlive.comlive.netlivefilestore.comlync.com	microsoftmicrosoft-com.akamaized.netmicrosoft.commicrosoft.com.edgesuite.netmicrosoft365.commicrosoftazuread-sso.commicrosoftonline-p.commicrosoftonline-p.netmicrosoftonline.commicrosoftstore.commicrosoftusercontent.commlccdnprod.azureedge.net
@@ -44099,7 +44095,7 @@ msocdn.com
 office.com
 office.netoffice365.comonedrive.comonenote.comonenote.netonestore.msonmicrosoft.comotelrules.azureedge.netoutlook.comphonefactor.nets-microsoft.com
 sfx.mssharepoint.comsharepointonline.com	skype.comskypeassets.com
-svc.msvirtualearth.netvisualstudio.comvsassets.iowindowswindows.comwindows.netwindowsupdate.com^1drv\.com\..*\..*$^1drv\.com\..*\..*\..*$^1drv\.ms\..*\..*$^1drv\.ms\..*\..*\..*$^aadrm\.com\..*\..*$^aadrm\.com\..*\..*\..*$^aka\.ms\..*\..*$^aka\.ms\..*\..*\..*$^aspnetcdn\.com\..*\..*$ ^aspnetcdn\.com\..*\..*\..*$^bing\.com\..*\..*$^bing\.com\..*\..*\..*$^gfx\.ms\..*\..*$^gfx\.ms\..*\..*\..*$/+^informationprotection\.azure\.com\..*\..*$3/^informationprotection\.azure\.com\..*\..*\..*$^live\.com\..*\..*$^live\.com\..*\..*\..*$^live\.net\..*\..*$^live\.net\..*\..*\..*$ ^livefilestore\.com\..*\..*$$ ^livefilestore\.com\..*\..*\..*$^lync\.com\..*\..*$^lync\.com\..*\..*\..*$+'^microsoft-com\.akamaized\.net\..*\..*$/+^microsoft-com\.akamaized\.net\..*\..*\..*$^microsoft365\.com\..*\..*$#^microsoft365\.com\..*\..*\..*$^microsoft\.com\..*\..*$ ^microsoft\.com\..*\..*\..*$,(^microsoft\.com\.edgesuite\.net\..*\..*$0,^microsoft\.com\.edgesuite\.net\..*\..*\..*$'#^microsoftazuread-sso\.com\..*\..*$+'^microsoftazuread-sso\.com\..*\..*\..*$$ ^microsoftonline-p\.com\..*\..*$($^microsoftonline-p\.com\..*\..*\..*$$ ^microsoftonline-p\.net\..*\..*$($^microsoftonline-p\.net\..*\..*\..*$"^microsoftonline\.com\..*\..*$&"^microsoftonline\.com\..*\..*\..*$!^microsoftstore\.com\..*\..*$%!^microsoftstore\.com\..*\..*\..*$'#^microsoftusercontent\.com\..*\..*$+'^microsoftusercontent\.com\..*\..*\..*$($^mlccdnprod\.azureedge\.net\..*\..*$,(^mlccdnprod\.azureedge\.net\..*\..*\..*$^msauth\.net\..*\..*$^msauth\.net\..*\..*\..*$^msauthimages\.net\..*\..*$#^msauthimages\.net\..*\..*\..*$^msecnd\.net\..*\..*$^msecnd\.net\..*\..*\..*$^msedge\.net\..*\..*$^msedge\.net\..*\..*\..*$^msftauth\.net\..*\..*$^msftauth\.net\..*\..*\..*$!^msftauthimages\.net\..*\..*$%!^msftauthimages\.net\..*\..*\..*$"^msftconnecttest\.com\..*\..*$&"^msftconnecttest\.com\..*\..*\..*$^msftidentity\.com\..*\..*$#^msftidentity\.com\..*\..*\..*$^msftncsi\.com\..*\..*$^msftncsi\.com\..*\..*\..*$^msidentity\.com\..*\..*$!^msidentity\.com\..*\..*\..*$%!^msn-com\.akamaized\.net\..*\..*$)%^msn-com\.akamaized\.net\..*\..*\..*$^msn\.com\..*\..*$^msn\.com\..*\..*\..*$^msocdn\.com\..*\..*$^msocdn\.com\..*\..*\..*$^office365\.com\..*\..*$ ^office365\.com\..*\..*\..*$^office\.com\..*\..*$^office\.com\..*\..*\..*$^office\.net\..*\..*$^office\.net\..*\..*\..*$^onedrive\.com\..*\..*$^onedrive\.com\..*\..*\..*$^onenote\.com\..*\..*$^onenote\.com\..*\..*\..*$^onenote\.net\..*\..*$^onenote\.net\..*\..*\..*$^onestore\.ms\..*\..*$^onestore\.ms\..*\..*\..*$^onmicrosoft\.com\..*\..*$"^onmicrosoft\.com\..*\..*\..*$'#^otelrules\.azureedge\.net\..*\..*$+'^otelrules\.azureedge\.net\..*\..*\..*$^outlook\.com\..*\..*$^outlook\.com\..*\..*\..*$^phonefactor\.net\..*\..*$"^phonefactor\.net\..*\..*\..*$^s-microsoft\.com\..*\..*$"^s-microsoft\.com\..*\..*\..*$^sfx\.ms\..*\..*$^sfx\.ms\..*\..*\..*$^sharepoint\.com\..*\..*$!^sharepoint\.com\..*\..*\..*$#^sharepointonline\.com\..*\..*$'#^sharepointonline\.com\..*\..*\..*$^skype\.com\..*\..*$^skype\.com\..*\..*\..*$^skypeassets\.com\..*\..*$"^skypeassets\.com\..*\..*\..*$^svc\.ms\..*\..*$^svc\.ms\..*\..*\..*$^virtualearth\.net\..*\..*$#^virtualearth\.net\..*\..*\..*$^windows\.com\..*\..*$^windows\.com\..*\..*\..*$^windows\.net\..*\..*$^windows\.net\..*\..*\..*$ ^windowsupdate\.com\..*\..*$$ ^windowsupdate\.com\..*\..*\..*$
+svc.msvirtualearth.netvisualstudio.comvsassets.iowindowswindows.comwindows.netwindowsupdate.com'#^([^.]+\.)*1drv\.com\.[^.]+\.[^.]+$.*^([^.]+\.)*1drv\.com\.[^.]+\.[^.]+\.[^.]+$&"^([^.]+\.)*1drv\.ms\.[^.]+\.[^.]+$-)^([^.]+\.)*1drv\.ms\.[^.]+\.[^.]+\.[^.]+$($^([^.]+\.)*aadrm\.com\.[^.]+\.[^.]+$/+^([^.]+\.)*aadrm\.com\.[^.]+\.[^.]+\.[^.]+$%!^([^.]+\.)*aka\.ms\.[^.]+\.[^.]+$,(^([^.]+\.)*aka\.ms\.[^.]+\.[^.]+\.[^.]+$,(^([^.]+\.)*aspnetcdn\.com\.[^.]+\.[^.]+$3/^([^.]+\.)*aspnetcdn\.com\.[^.]+\.[^.]+\.[^.]+$'#^([^.]+\.)*bing\.com\.[^.]+\.[^.]+$.*^([^.]+\.)*bing\.com\.[^.]+\.[^.]+\.[^.]+$%!^([^.]+\.)*gfx\.ms\.[^.]+\.[^.]+$,(^([^.]+\.)*gfx\.ms\.[^.]+\.[^.]+\.[^.]+$?;^([^.]+\.)*informationprotection\.azure\.com\.[^.]+\.[^.]+$FB^([^.]+\.)*informationprotection\.azure\.com\.[^.]+\.[^.]+\.[^.]+$'#^([^.]+\.)*live\.com\.[^.]+\.[^.]+$.*^([^.]+\.)*live\.com\.[^.]+\.[^.]+\.[^.]+$'#^([^.]+\.)*live\.net\.[^.]+\.[^.]+$.*^([^.]+\.)*live\.net\.[^.]+\.[^.]+\.[^.]+$0,^([^.]+\.)*livefilestore\.com\.[^.]+\.[^.]+$73^([^.]+\.)*livefilestore\.com\.[^.]+\.[^.]+\.[^.]+$'#^([^.]+\.)*lync\.com\.[^.]+\.[^.]+$.*^([^.]+\.)*lync\.com\.[^.]+\.[^.]+\.[^.]+$/+^([^.]+\.)*microsoft365\.com\.[^.]+\.[^.]+$62^([^.]+\.)*microsoft365\.com\.[^.]+\.[^.]+\.[^.]+$<8^([^.]+\.)*microsoft\-com\.akamaized\.net\.[^.]+\.[^.]+$C?^([^.]+\.)*microsoft\-com\.akamaized\.net\.[^.]+\.[^.]+\.[^.]+$,(^([^.]+\.)*microsoft\.com\.[^.]+\.[^.]+$3/^([^.]+\.)*microsoft\.com\.[^.]+\.[^.]+\.[^.]+$<8^([^.]+\.)*microsoft\.com\.edgesuite\.net\.[^.]+\.[^.]+$C?^([^.]+\.)*microsoft\.com\.edgesuite\.net\.[^.]+\.[^.]+\.[^.]+$84^([^.]+\.)*microsoftazuread\-sso\.com\.[^.]+\.[^.]+$?;^([^.]+\.)*microsoftazuread\-sso\.com\.[^.]+\.[^.]+\.[^.]+$51^([^.]+\.)*microsoftonline\-p\.com\.[^.]+\.[^.]+$<8^([^.]+\.)*microsoftonline\-p\.com\.[^.]+\.[^.]+\.[^.]+$51^([^.]+\.)*microsoftonline\-p\.net\.[^.]+\.[^.]+$<8^([^.]+\.)*microsoftonline\-p\.net\.[^.]+\.[^.]+\.[^.]+$2.^([^.]+\.)*microsoftonline\.com\.[^.]+\.[^.]+$95^([^.]+\.)*microsoftonline\.com\.[^.]+\.[^.]+\.[^.]+$1-^([^.]+\.)*microsoftstore\.com\.[^.]+\.[^.]+$84^([^.]+\.)*microsoftstore\.com\.[^.]+\.[^.]+\.[^.]+$73^([^.]+\.)*microsoftusercontent\.com\.[^.]+\.[^.]+$>:^([^.]+\.)*microsoftusercontent\.com\.[^.]+\.[^.]+\.[^.]+$84^([^.]+\.)*mlccdnprod\.azureedge\.net\.[^.]+\.[^.]+$?;^([^.]+\.)*mlccdnprod\.azureedge\.net\.[^.]+\.[^.]+\.[^.]+$)%^([^.]+\.)*msauth\.net\.[^.]+\.[^.]+$0,^([^.]+\.)*msauth\.net\.[^.]+\.[^.]+\.[^.]+$/+^([^.]+\.)*msauthimages\.net\.[^.]+\.[^.]+$62^([^.]+\.)*msauthimages\.net\.[^.]+\.[^.]+\.[^.]+$)%^([^.]+\.)*msecnd\.net\.[^.]+\.[^.]+$0,^([^.]+\.)*msecnd\.net\.[^.]+\.[^.]+\.[^.]+$)%^([^.]+\.)*msedge\.net\.[^.]+\.[^.]+$0,^([^.]+\.)*msedge\.net\.[^.]+\.[^.]+\.[^.]+$+'^([^.]+\.)*msftauth\.net\.[^.]+\.[^.]+$2.^([^.]+\.)*msftauth\.net\.[^.]+\.[^.]+\.[^.]+$1-^([^.]+\.)*msftauthimages\.net\.[^.]+\.[^.]+$84^([^.]+\.)*msftauthimages\.net\.[^.]+\.[^.]+\.[^.]+$2.^([^.]+\.)*msftconnecttest\.com\.[^.]+\.[^.]+$95^([^.]+\.)*msftconnecttest\.com\.[^.]+\.[^.]+\.[^.]+$/+^([^.]+\.)*msftidentity\.com\.[^.]+\.[^.]+$62^([^.]+\.)*msftidentity\.com\.[^.]+\.[^.]+\.[^.]+$+'^([^.]+\.)*msftncsi\.com\.[^.]+\.[^.]+$2.^([^.]+\.)*msftncsi\.com\.[^.]+\.[^.]+\.[^.]+$-)^([^.]+\.)*msidentity\.com\.[^.]+\.[^.]+$40^([^.]+\.)*msidentity\.com\.[^.]+\.[^.]+\.[^.]+$62^([^.]+\.)*msn\-com\.akamaized\.net\.[^.]+\.[^.]+$=9^([^.]+\.)*msn\-com\.akamaized\.net\.[^.]+\.[^.]+\.[^.]+$&"^([^.]+\.)*msn\.com\.[^.]+\.[^.]+$-)^([^.]+\.)*msn\.com\.[^.]+\.[^.]+\.[^.]+$)%^([^.]+\.)*msocdn\.com\.[^.]+\.[^.]+$0,^([^.]+\.)*msocdn\.com\.[^.]+\.[^.]+\.[^.]+$,(^([^.]+\.)*office365\.com\.[^.]+\.[^.]+$3/^([^.]+\.)*office365\.com\.[^.]+\.[^.]+\.[^.]+$)%^([^.]+\.)*office\.com\.[^.]+\.[^.]+$0,^([^.]+\.)*office\.com\.[^.]+\.[^.]+\.[^.]+$)%^([^.]+\.)*office\.net\.[^.]+\.[^.]+$0,^([^.]+\.)*office\.net\.[^.]+\.[^.]+\.[^.]+$+'^([^.]+\.)*onedrive\.com\.[^.]+\.[^.]+$2.^([^.]+\.)*onedrive\.com\.[^.]+\.[^.]+\.[^.]+$*&^([^.]+\.)*onenote\.com\.[^.]+\.[^.]+$1-^([^.]+\.)*onenote\.com\.[^.]+\.[^.]+\.[^.]+$*&^([^.]+\.)*onenote\.net\.[^.]+\.[^.]+$1-^([^.]+\.)*onenote\.net\.[^.]+\.[^.]+\.[^.]+$*&^([^.]+\.)*onestore\.ms\.[^.]+\.[^.]+$1-^([^.]+\.)*onestore\.ms\.[^.]+\.[^.]+\.[^.]+$.*^([^.]+\.)*onmicrosoft\.com\.[^.]+\.[^.]+$51^([^.]+\.)*onmicrosoft\.com\.[^.]+\.[^.]+\.[^.]+$73^([^.]+\.)*otelrules\.azureedge\.net\.[^.]+\.[^.]+$>:^([^.]+\.)*otelrules\.azureedge\.net\.[^.]+\.[^.]+\.[^.]+$*&^([^.]+\.)*outlook\.com\.[^.]+\.[^.]+$1-^([^.]+\.)*outlook\.com\.[^.]+\.[^.]+\.[^.]+$.*^([^.]+\.)*phonefactor\.net\.[^.]+\.[^.]+$51^([^.]+\.)*phonefactor\.net\.[^.]+\.[^.]+\.[^.]+$/+^([^.]+\.)*s\-microsoft\.com\.[^.]+\.[^.]+$62^([^.]+\.)*s\-microsoft\.com\.[^.]+\.[^.]+\.[^.]+$%!^([^.]+\.)*sfx\.ms\.[^.]+\.[^.]+$,(^([^.]+\.)*sfx\.ms\.[^.]+\.[^.]+\.[^.]+$-)^([^.]+\.)*sharepoint\.com\.[^.]+\.[^.]+$40^([^.]+\.)*sharepoint\.com\.[^.]+\.[^.]+\.[^.]+$3/^([^.]+\.)*sharepointonline\.com\.[^.]+\.[^.]+$:6^([^.]+\.)*sharepointonline\.com\.[^.]+\.[^.]+\.[^.]+$($^([^.]+\.)*skype\.com\.[^.]+\.[^.]+$/+^([^.]+\.)*skype\.com\.[^.]+\.[^.]+\.[^.]+$.*^([^.]+\.)*skypeassets\.com\.[^.]+\.[^.]+$51^([^.]+\.)*skypeassets\.com\.[^.]+\.[^.]+\.[^.]+$%!^([^.]+\.)*svc\.ms\.[^.]+\.[^.]+$,(^([^.]+\.)*svc\.ms\.[^.]+\.[^.]+\.[^.]+$/+^([^.]+\.)*virtualearth\.net\.[^.]+\.[^.]+$62^([^.]+\.)*virtualearth\.net\.[^.]+\.[^.]+\.[^.]+$*&^([^.]+\.)*windows\.com\.[^.]+\.[^.]+$1-^([^.]+\.)*windows\.com\.[^.]+\.[^.]+\.[^.]+$*&^([^.]+\.)*windows\.net\.[^.]+\.[^.]+$1-^([^.]+\.)*windows\.net\.[^.]+\.[^.]+\.[^.]+$0,^([^.]+\.)*windowsupdate\.com\.[^.]+\.[^.]+$73^([^.]+\.)*windowsupdate\.com\.[^.]+\.[^.]+\.[^.]+$
 ®
 MYPROXYamp-endpoint3.com"app-analytics-services-att.com	bochk.com!connectivitycheck.gstatic.comeum-appdynamics.comgodaddy.comgoogleapis.cngvt2.com	hgcuc.comhkhkt-smartline.comliveperson.netlpsnmedia.net	notey.comoctopus-cards.compccwmobile.comprimecredit.com
 sc.comtealiumiq.comtrkd-hs.comxn--ngstr-lra8j.com
