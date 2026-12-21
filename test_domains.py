@@ -19,6 +19,10 @@ edgesuite.net apple.co""".split()
 class DomainTests(unittest.TestCase):
     def test_conversion(self):
         patterns = ["+." + base + ".*" * n for n in (2, 3) for base in BASES]
+        # Include the configured single-label iCloud fallback in all format checks.
+        config = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+        self.assertIn("+.icloud.com.*", config["categories"]["myapple"]["inline_rules"])
+        patterns.append("+.icloud.com.*")
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
             (work / "apple.yaml").write_text(
@@ -54,6 +58,10 @@ class DomainTests(unittest.TestCase):
                 name = base + ".x" * pattern.count(".*")
                 with self.subTest(pattern=pattern):
                     rx = re.compile(rule.removeprefix("regexp:"))
+                    if pattern == "+.icloud.com.*":
+                        for host in ("icloud.com.cn", "www.icloud.com.cn", "icloud.com.hk"):
+                            self.assertRegex(host, rx)
+                        self.assertNotRegex("icloud.com.hk.cn", rx)
                     for host in (name, "www." + name, "api.www." + name):
                         self.assertRegex(host, rx)
                     for host in (base, name[:-2], name + ".x", "bad" + name, name[:-1] + ".x"):
