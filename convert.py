@@ -50,70 +50,81 @@ def is_ip(string):
         return True
     return False
 
-def parse_line(line, attr_tag=""):
-    """清洗 Clash DOMAIN 語法，自動過濾 IP，處理解析通配符 * 與 ?，並保留 @ 屬性"""
-    line = line.strip()
-    
-    # 1. 忽略註解與 YAML 結構標頭
-    if not line or line.startswith('#') or line.startswith('//') or line.startswith('payload:'):
-        return None
-    
-    # 2. 切除行內註解
-    if ' #' in line:
-        line = line.split(' #', 1)[0]
-    elif '//' in line and not line.startswith('http'):
-        line = line.split('//', 1)[0]
-        
-    line = line.strip()
-    if not line:
-        return None
+# Keep native domain patterns outside data/ (the GeoSite compiler reads every file).
+mrs_patterns = {}
 
-    # 3. 清理 YAML 格式（減號、單雙引號）
-    line = line.lstrip('- ').strip()
-    line = line.replace("'", "").replace('"', '').strip()
-    
-    # 4. 判斷是否自帶 @ 屬性標籤
-    attr_str = f" @{attr_tag}" if attr_tag else ""
-    if " @" in line:
-        line, inline_attr = line.split(" @", 1)
-        attr_str = f" @{inline_attr.strip()}"
 
-    rule_type = ""
-    domain = line
+def glob_regex(pattern):
+    # Classical DOMAIN-WILDCARD matches characters, including dots.
+    return "^" + re.escape(pattern).replace(r"\*", ".*").replace(r"\?", ".") + "$"
 
-    # 5. 處理逗號分隔格式 (例如 DOMAIN-SUFFIX,example.com)
-    if ',' in line:
-        parts = [p.strip() for p in line.split(',')]
-        rule_type = parts[0].upper()
-        domain = parts[1]
 
-    # 6. 過濾 IP 類型的規則
-    if rule_type in ['IP-CIDR', 'IP-CIDR6', 'IP-ASN', 'GEOIP']:
-        return None
-
-    # 7. 強制清洗域名開頭
-    domain = clean_domain(domain)
-
-    # 8. 檢查是否為空或是純 IP
-    if not domain or domain.startswith('payload') or is_ip(domain):
-        return None
-
-    # 9. 處理解析通配符 * 與 ?
-    if '*' in domain or '?' in domain:
-        regex_domain = domain.replace('.', r'\.').replace('*', '.*').replace('?', '.')
-        return f"regexp:^{regex_domain}${attr_str}"
-
-    # 10. 輸出標準 geosite 語法
-    if rule_type in ['DOMAIN-SUFFIX', 'HOST-SUFFIX']:
-        return f"{domain}{attr_str}"
-    elif rule_type in ['DOMAIN', 'HOST']:
-        return f"full:{domain}{attr_str}"
-    elif rule_type in ['DOMAIN-KEYWORD', 'HOST-KEYWORD']:
-        return f"keyword:{domain}{attr_str}"
-    elif rule_type in ['REGEXP', 'URL-REGEX']:
-        return f"regexp:{domain}{attr_str}"
+def domain_rule(pattern):
+    """Convert Mihomo domain payloads, where * consumes exactly one label."""
+    if pattern.startswith("+."):
+        prefix, host = r"([^.]+\.)*", pattern[2:]
+    elif pattern.startswith("."):
+        prefix, host = r"([^.]+\.)+", pattern[1:]
     else:
-        return f"{domain}{attr_str}"
+        prefix, host = "", pattern
+
+    labels = host.split(".")
+    if not all(labels) or "+" in host:
+        print(f"Warning: skipped invalid domain pattern {pattern!r}")
+        return None
+    if "*" not in host and "?" not in host and not pattern.startswith("."):
+        return host  # retain existing suffix semantics for plain GeoSite entries
+
+    if any(("+" in label or "*" in label or "?" in label) and label != "*"
+           for label in labels):
+        print(f"Warning: non-label wildcard treated as a character glob: {pattern!r}")
+        return "regexp:^" + prefix + glob_regex(host)[1:]
+
+    body = r"\.".join(r"[^.]+" if label == "*" else re.escape(label)
+                      for label in labels)
+    rule = "regexp:^" + prefix + body + "$"
+    mrs_patterns[rule] = pattern
+    return rule
+
+
+def parse_line(line, attr_tag=""):
+    line = line.strip()
+    if not line or line.startswith(("#", "//", "payload:")):
+        return None
+    line = line.split(" #", 1)[0].strip()
+    if line.startswith("- "):
+        line = line[2:].strip()
+    if len(line) >= 2 and line[0] == line[-1] and line[0] in "'\"":
+        line = line[1:-1].strip()
+    if " @" in line:
+        line, attr_tag = line.split(" @", 1)
+    attr = f" @{attr_tag.strip()}" if attr_tag else ""
+
+    # Preserve regex metacharacters and commas inside counted repetitions.
+    if line.startswith("regexp:"):
+        return line + attr
+    kind, comma, value = line.partition(",")
+    kind = kind.strip().upper() if comma else ""
+    if kind in ("REGEXP", "DOMAIN-REGEX", "URL-REGEX"):
+        return "regexp:" + value.strip() + attr
+    if "//" in line and not line.startswith("http"):
+        line = line.split("//", 1)[0].strip()
+    domain = line.split(",")[1].strip() if "," in line else line
+    if kind in ("IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP"):
+        return None
+    if not domain or domain.startswith("payload") or is_ip(clean_domain(domain)):
+        return None
+    if kind in ("DOMAIN-WILDCARD", "HOST-WILDCARD"):
+        return "regexp:" + glob_regex(domain) + attr
+    if kind in ("DOMAIN-SUFFIX", "HOST-SUFFIX") and "*" in domain:
+        domain = "+." + clean_domain(domain)
+    if kind in ("DOMAIN", "HOST") and not any(c in domain for c in "*?"):
+        return "full:" + clean_domain(domain) + attr
+    if kind in ("DOMAIN-KEYWORD", "HOST-KEYWORD"):
+        return "keyword:" + domain + attr
+    rule = domain_rule(domain)
+    return rule + attr if rule else None
+
 
 # 取得 categories 結構（向下相容舊版結構）
 categories = config.get("categories", config)
@@ -176,3 +187,7 @@ for tag, cat_data in categories.items():
     print(f"  └─ Tag [{tag}] 完成: 原始 {len(rules_set)} 條，排除 {len(exclude_set)} 條，最終輸出 {len(final_rules)} 條。")
 
 print("\n所有 Category 處理完畢！")
+
+
+with open("mrs-patterns.json", "w", encoding="utf-8") as f:
+    json.dump(mrs_patterns, f, sort_keys=True)
