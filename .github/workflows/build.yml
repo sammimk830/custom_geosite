@@ -216,6 +216,8 @@ jobs:
                   "rules": [payload],
               }
 
+          mrs_patterns = json.loads(Path("mrs-patterns.json").read_text(encoding="utf-8"))
+
           def build_mrs_text(rules, output_name):
               output = []
               unsupported = []
@@ -225,6 +227,8 @@ jobs:
                       output.append(rule[5:])
                   elif rule.startswith("domain:"):
                       output.append("+." + rule[7:])
+                  elif rule in mrs_patterns:
+                      output.append(mrs_patterns[rule])
                   elif rule.startswith("keyword:") or rule.startswith("regexp:"):
                       unsupported.append(rule)
                   else:
