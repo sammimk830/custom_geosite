@@ -1,0 +1,9 @@
+host-suffix, auth0.com, proxy
+host-suffix, challenges.cloudflare.com, proxy
+host-suffix, datadoghq.com, proxy
+host-suffix, intercom.io, proxy
+host-suffix, intercomcdn.com, proxy
+host-suffix, perplexity.ai, proxy
+host-suffix, sentry.io, proxy
+host-suffix, statsig.com, proxy
+host-suffix, statsigapi.net, proxy
