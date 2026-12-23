@@ -96,7 +96,7 @@ jobs:
           ls -lh geosite.dat
           sha256sum geosite.dat | tee geosite.dat.sha256sum
 
-      - name: Prepare selected SRS, MRS and Surge sources
+      - name: Prepare selected SRS, MRS, Surge and Quantumult X sources
         id: rulesets
         shell: bash
         run: |
@@ -530,6 +530,9 @@ jobs:
           [ "$ACTUAL_MRS" -eq "$EXPECTED_MRS" ]
           [ "$ACTUAL_SURGE" -eq "$EXPECTED_SURGE" ]
 
+      - name: Generate native Quantumult X filters
+        run: python3 build_quantumultx.py
+
       - name: Generate rule-set checksums
         shell: bash
         run: |
@@ -537,7 +540,7 @@ jobs:
 
           rm -f rulesets.sha256sum
 
-          find srs mrs surge \
+          find srs mrs surge quantumultx \
             -maxdepth 1 \
             -type f \
             \( -name '*.srs' -o -name '*.mrs' -o -name '*.list' \) \
@@ -547,7 +550,7 @@ jobs:
             > rulesets.sha256sum
 
           if [ ! -s rulesets.sha256sum ]; then
-            echo "No SRS, MRS or Surge outputs configured." > rulesets.sha256sum
+            echo "No SRS, MRS, Surge or Quantumult X outputs configured." > rulesets.sha256sum
           fi
 
       - name: Publish generated files to release branch
@@ -574,6 +577,7 @@ jobs:
           mkdir -p publish/srs
           mkdir -p publish/mrs
           mkdir -p publish/surge
+          cp -r quantumultx publish/
 
           cp geosite.dat publish/
           cp geosite.dat.sha256sum publish/
@@ -616,7 +620,7 @@ jobs:
           tag_name: ${{ steps.time.outputs.TIMESTAMP }}
           name: ${{ steps.time.outputs.TIMESTAMP }}
           body: |
-            Auto-built custom geosite.dat, SRS, MRS and Surge rule sets.
+            Auto-built custom geosite.dat, SRS, MRS, Surge and Quantumult X rule sets.
 
             Build time: ${{ steps.time.outputs.TIMESTAMP }} HKT
           draft: false
@@ -630,6 +634,7 @@ jobs:
             srs/*.srs
             mrs/*.mrs
             surge/*.list
+            qx-assets/*.qx.list
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -652,7 +657,7 @@ jobs:
           tag_name: release
           name: Latest Release
           body: |
-            Always contains the latest custom geosite.dat, SRS, MRS and Surge rule sets.
+            Always contains the latest custom geosite.dat, SRS, MRS, Surge and Quantumult X rule sets.
 
             Build time: ${{ steps.time.outputs.TIMESTAMP }} HKT
           draft: false
@@ -666,6 +671,7 @@ jobs:
             srs/*.srs
             mrs/*.mrs
             surge/*.list
+            qx-assets/*.qx.list
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
